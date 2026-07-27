@@ -14,29 +14,29 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #0b0b0f;
+      background: radial-gradient(circle at 20% 20%, #1a1a2e, #0f0f1a);
       color: #e9e9f0;
       height: 100vh;
       overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 10px;
+      padding: 12px;
     }
 
     .editor-container {
       width: 100%;
       max-width: 1440px;
       height: 95vh;
-      background: rgba(18, 18, 24, 0.75);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(22, 22, 35, 0.7);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 36px;
+      border-radius: 38px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 30px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.04);
       transition: all 0.3s ease;
     }
 
@@ -44,121 +44,171 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 20px;
+      padding: 14px 24px;
       border-bottom: 1px solid rgba(255,255,255,0.06);
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      background: rgba(15, 15, 25, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .logo {
       font-weight: 700;
-      font-size: 1.4rem;
-      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: -0.5px;
       display: flex;
       align-items: center;
       gap: 8px;
+      text-shadow: 0 2px 5px rgba(245,87,108,0.3);
     }
 
     .logo i {
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      background: linear-gradient(135deg, #f5576c, #f093fb);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-size: 1.8rem;
+      font-size: 1.9rem;
     }
 
     .actions {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .btn {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #e0e0f0;
-      padding: 8px 16px;
-      border-radius: 30px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f0f0f5;
+      padding: 10px 18px;
+      border-radius: 16px;
       font-weight: 500;
       font-size: 0.9rem;
+      letter-spacing: 0.3px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      backdrop-filter: blur(10px);
+      gap: 7px;
+      backdrop-filter: blur(12px);
       cursor: pointer;
-      transition: all 0.25s;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
       white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      height: 42px;
     }
 
-    .btn i { font-size: 0.9rem; }
+    .btn i { font-size: 1rem; }
     .btn:hover {
-      background: rgba(255,255,255,0.14);
-      border-color: rgba(255,255,255,0.2);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      filter: brightness(1.15);
+    }
+    .btn:active {
+      transform: translateY(0px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: all 0.1s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      background: linear-gradient(135deg, #f5576c, #f093fb);
       border: none;
       color: white;
-      font-weight: 600;
-      box-shadow: 0 8px 18px rgba(124,58,237,0.35);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 25px rgba(245,87,108,0.45);
+      padding: 10px 24px;
+      border-radius: 20px;
     }
 
-    .btn-primary:hover { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+    .btn-primary:hover { 
+      background: linear-gradient(135deg, #ff6b81, #f7a1c4);
+      box-shadow: 0 14px 30px rgba(245,87,108,0.6);
+    }
 
     .btn-import {
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
       border: none;
-      color: white;
+      color: #0a1a1a;
       font-weight: 600;
-      box-shadow: 0 8px 18px rgba(16,185,129,0.35);
+      box-shadow: 0 8px 20px rgba(67,233,123,0.4);
     }
 
     .btn-import:hover { 
-      background: linear-gradient(135deg, #34d399, #10b981);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #6ff5a0, #5effe0);
+      transform: translateY(-2px);
     }
 
     .btn-add {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
+      background: linear-gradient(135deg, #fa8231, #f7b731);
       border: none;
-      color: white;
+      color: #1e1e1e;
       font-weight: 600;
-      box-shadow: 0 8px 18px rgba(245,158,11,0.35);
+      box-shadow: 0 8px 20px rgba(250,130,49,0.45);
     }
 
     .btn-add:hover { 
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #fc9a4a, #fdcb6e);
+      transform: translateY(-2px);
     }
 
     .btn-music {
-      background: linear-gradient(135deg, #ec4899, #be185d);
+      background: linear-gradient(135deg, #a29bfe, #6c5ce7);
       border: none;
       color: white;
       font-weight: 600;
-      box-shadow: 0 8px 18px rgba(236,72,153,0.35);
+      box-shadow: 0 8px 20px rgba(108,92,231,0.4);
     }
 
     .btn-music:hover { 
-      background: linear-gradient(135deg, #f472b6, #ec4899);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #b8b0ff, #7d6ef0);
+      transform: translateY(-2px);
     }
 
     .btn-image {
-      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      background: linear-gradient(135deg, #00cec9, #0984e3);
       border: none;
       color: white;
       font-weight: 600;
-      box-shadow: 0 8px 18px rgba(6,182,212,0.35);
+      box-shadow: 0 8px 20px rgba(0,206,201,0.4);
     }
 
     .btn-image:hover { 
-      background: linear-gradient(135deg, #22d3ee, #06b6d4);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #1ee8e4, #2d9af0);
+      transform: translateY(-2px);
+    }
+
+    .btn-undo {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #dfe6e9;
+    }
+    .btn-undo:hover {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .btn-fullscreen {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #dfe6e9;
+    }
+    .btn-fullscreen:hover {
+      background: rgba(255,255,255,0.18);
+    }
+
+    .clip-counter {
+      font-size: 0.8rem;
+      color: #b2bec3;
+      background: rgba(255,255,255,0.08);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      border: 1px solid rgba(255,255,255,0.1);
     }
 
     .main-layout {
@@ -195,7 +245,6 @@
       min-height: 300px;
     }
 
-    /* Video frame wrapper - this is the cadrage */
     .video-frame-wrapper {
       position: relative;
       display: flex;
@@ -215,7 +264,6 @@
       z-index: 1;
     }
 
-    /* Image overlay - positioned INSIDE the video frame */
     .image-overlay {
       position: absolute;
       z-index: 8;
@@ -224,13 +272,12 @@
       user-select: none;
       border: 2px solid transparent;
       transition: border 0.2s;
-      /* Stay within video boundaries */
       max-width: 100%;
       max-height: 100%;
     }
 
     .image-overlay:hover {
-      border: 2px solid #a78bfa;
+      border: 2px solid #f093fb;
     }
 
     .image-overlay img {
@@ -244,7 +291,7 @@
       position: absolute;
       top: -12px;
       right: -12px;
-      background: rgba(255,0,0,0.9);
+      background: rgba(245,87,108,0.95);
       border: none;
       color: white;
       width: 24px;
@@ -258,41 +305,41 @@
       opacity: 0;
       transition: 0.2s;
       z-index: 10;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
     }
 
     .image-overlay:hover .remove-overlay {
       opacity: 1;
     }
 
-    /* Image resize handle */
     .resize-handle {
       position: absolute;
       bottom: -4px;
       right: -4px;
       width: 18px;
       height: 18px;
-      background: rgba(167,139,250,0.9);
+      background: rgba(240,147,251,0.9);
       border: 2px solid white;
       border-radius: 4px;
       cursor: nwse-resize;
       z-index: 10;
     }
 
-    /* Audio indicator */
     .audio-indicator {
       position: absolute;
       top: 12px;
       right: 60px;
-      background: rgba(236,72,153,0.8);
+      background: rgba(108,92,231,0.85);
       color: white;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 20px;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       display: flex;
       align-items: center;
       gap: 6px;
       z-index: 20;
       backdrop-filter: blur(8px);
+      font-weight: 500;
     }
 
     .audio-indicator.hidden {
@@ -306,11 +353,13 @@
       background: rgba(0,0,0,0.6);
       border: none;
       color: white;
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: 20px;
       cursor: pointer;
       backdrop-filter: blur(8px);
       z-index: 20;
+      font-weight: 500;
+      transition: 0.2s;
     }
 
     .video-size-controls {
@@ -326,20 +375,21 @@
       background: rgba(0,0,0,0.6);
       border: none;
       color: white;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 16px;
       cursor: pointer;
       font-size: 0.75rem;
       backdrop-filter: blur(8px);
       transition: 0.2s;
+      font-weight: 500;
     }
 
     .size-btn:hover {
-      background: rgba(124,58,237,0.6);
+      background: rgba(245,87,108,0.7);
     }
 
     .size-btn.active {
-      background: rgba(124,58,237,0.8);
+      background: rgba(245,87,108,0.9);
     }
 
     .toolbox {
@@ -347,99 +397,104 @@
       min-width: 270px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: 6px;
       max-height: 100%;
     }
 
     .card {
-      background: rgba(25, 25, 35, 0.6);
-      backdrop-filter: blur(16px);
+      background: rgba(28, 28, 40, 0.65);
+      backdrop-filter: blur(18px);
       border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 24px;
-      padding: 14px;
+      border-radius: 26px;
+      padding: 16px;
       transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
 
     .card h4 {
       font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
+      letter-spacing: 1.2px;
+      margin-bottom: 12px;
       color: #b3b3d9;
+      font-weight: 600;
     }
 
     .grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
     .icon-btn {
-      background: rgba(255,255,255,0.05);
-      border: none;
-      color: #ddd;
-      padding: 8px;
-      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #e0e0f0;
+      padding: 9px;
+      border-radius: 16px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 0.8rem;
+      font-weight: 500;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-1px); }
+
+    input[type="range"] { width: 100%; accent-color: #f093fb; }
+    select, .small-input {
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      padding: 8px;
+      border-radius: 14px;
+      width: 100%;
+      font-weight: 500;
       transition: 0.2s;
     }
-    .icon-btn:hover { background: rgba(255,255,255,0.15); }
 
-    input[type="range"] { width: 100%; accent-color: #a78bfa; }
-    select, .small-input {
-      background: rgba(0,0,0,0.4);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: white;
-      padding: 6px;
-      border-radius: 10px;
-      width: 100%;
-    }
-
-    /* Video playlist/clips bar */
     .clips-bar {
       display: flex;
-      gap: 8px;
-      padding: 8px;
+      gap: 10px;
+      padding: 10px;
       overflow-x: auto;
-      background: rgba(0,0,0,0.3);
-      border-radius: 12px;
-      margin: 8px;
-      min-height: 80px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 16px;
+      margin: 10px;
+      min-height: 85px;
       align-items: center;
     }
 
     .clip-item {
       position: relative;
-      min-width: 100px;
-      height: 70px;
+      min-width: 110px;
+      height: 75px;
       background: rgba(255,255,255,0.05);
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 2px solid transparent;
-      transition: 0.2s;
+      transition: 0.25s;
       overflow: hidden;
     }
 
     .clip-item.active {
-      border-color: #a78bfa;
-      box-shadow: 0 0 15px rgba(167,139,250,0.4);
+      border-color: #f093fb;
+      box-shadow: 0 0 18px rgba(240,147,251,0.5);
     }
 
     .clip-item video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 12px;
     }
 
     .clip-item .clip-name {
@@ -447,22 +502,23 @@
       bottom: 2px;
       left: 2px;
       right: 2px;
-      background: rgba(0,0,0,0.7);
+      background: rgba(0,0,0,0.75);
       color: white;
-      font-size: 0.6rem;
-      padding: 2px 4px;
-      border-radius: 4px;
+      font-size: 0.65rem;
+      padding: 2px 5px;
+      border-radius: 6px;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-weight: 500;
     }
 
     .clip-item .remove-clip {
       position: absolute;
-      top: 2px;
-      right: 2px;
-      background: rgba(255,0,0,0.7);
+      top: 4px;
+      right: 4px;
+      background: rgba(245,87,108,0.8);
       border: none;
       color: white;
       width: 20px;
@@ -482,44 +538,44 @@
     }
 
     .add-clip-btn {
-      min-width: 80px;
-      height: 70px;
-      background: rgba(255,255,255,0.03);
-      border: 2px dashed rgba(255,255,255,0.2);
-      border-radius: 12px;
+      min-width: 90px;
+      height: 75px;
+      background: rgba(255,255,255,0.04);
+      border: 2px dashed rgba(255,255,255,0.25);
+      border-radius: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #aaa;
-      font-size: 1.5rem;
+      color: #b2bec3;
+      font-size: 1.7rem;
       transition: 0.2s;
     }
 
     .add-clip-btn:hover {
-      border-color: #10b981;
-      color: #10b981;
-      background: rgba(16,185,129,0.1);
+      border-color: #43e97b;
+      color: #43e97b;
+      background: rgba(67,233,123,0.1);
     }
 
     .timeline-section {
-      padding: 8px 16px 12px;
-      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 10px 20px 14px;
+      border-top: 1px solid rgba(255,255,255,0.06);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .timeline-controls {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .timeline-track {
-      height: 50px;
-      background: rgba(255,255,255,0.04);
+      height: 54px;
+      background: rgba(255,255,255,0.05);
       border-radius: 30px;
       position: relative;
       cursor: pointer;
@@ -530,7 +586,7 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+      background: linear-gradient(90deg, #f5576c, #f093fb);
       width: 0%;
       border-radius: 30px;
       pointer-events: none;
@@ -539,12 +595,12 @@
     .playhead {
       position: absolute;
       top: -6px;
-      width: 6px;
-      height: 62px;
+      width: 8px;
+      height: 66px;
       background: white;
-      border-radius: 6px;
+      border-radius: 8px;
       left: 0%;
-      box-shadow: 0 0 18px #a78bfa;
+      box-shadow: 0 0 20px #f093fb;
       z-index: 2;
       cursor: grab;
     }
@@ -554,26 +610,28 @@
     }
 
     .time-badge {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       background: #1e1e2e;
-      padding: 4px 10px;
-      border-radius: 20px;
+      padding: 5px 12px;
+      border-radius: 22px;
+      font-weight: 500;
     }
 
     .drop-zone {
       border: 2px dashed rgba(255,255,255,0.2);
-      border-radius: 24px;
-      padding: 20px;
+      border-radius: 28px;
+      padding: 22px;
       text-align: center;
-      color: #aaa;
-      margin: 8px;
+      color: #b2bec3;
+      margin: 10px;
       transition: 0.3s;
       cursor: pointer;
-      background: rgba(0,0,0,0.3);
+      background: rgba(0,0,0,0.35);
+      font-weight: 500;
     }
     .drop-zone.drag-over { 
-      border-color: #a78bfa; 
-      background: rgba(167,139,250,0.15); 
+      border-color: #f093fb; 
+      background: rgba(240,147,251,0.18); 
     }
 
     .text-overlay {
@@ -587,14 +645,6 @@
       max-height: 90%;
     }
 
-    .clip-counter {
-      font-size: 0.75rem;
-      color: #aaa;
-      background: rgba(255,255,255,0.05);
-      padding: 4px 8px;
-      border-radius: 12px;
-    }
-
     @media (max-width: 750px) {
       .main-layout { flex-direction: column; }
       .toolbox { 
@@ -606,22 +656,30 @@
         min-height: 300px;
       }
       .clips-bar {
-        min-height: 60px;
+        min-height: 65px;
       }
       .clip-item {
-        min-width: 70px;
-        height: 50px;
+        min-width: 80px;
+        height: 55px;
       }
       .add-clip-btn {
-        min-width: 60px;
-        height: 50px;
+        min-width: 70px;
+        height: 55px;
+      }
+      .actions {
+        justify-content: center;
+        width: 100%;
+      }
+      .top-bar {
+        justify-content: center;
+        text-align: center;
       }
     }
   </style>
 </head>
 <body>
 <div class="editor-container" id="appContainer">
-  <!-- Top bar -->
+  <!-- Top bar (redesigned layout: actions regrouped, no HTML structure change) -->
   <div class="top-bar">
     <span class="logo"><i class="fas fa-film"></i> Cap Video Editor <span style="font-size:0.7rem; opacity:0.7;">Clip Merge Studio</span></span>
     <div class="actions">
@@ -630,9 +688,9 @@
       <button class="btn btn-music" id="importMusicBtn"><i class="fas fa-music"></i> Music</button>
       <button class="btn btn-image" id="importImageBtn"><i class="fas fa-image"></i> Image</button>
       <span class="clip-counter" id="clipCounter">0 clips</span>
-      <button class="btn" id="undoBtn"><i class="fas fa-undo"></i> Undo</button>
-      <button class="btn" id="redoBtn"><i class="fas fa-redo"></i> Redo</button>
-      <button class="btn" id="fullscreenPreviewBtn"><i class="fas fa-expand"></i> Fullscreen</button>
+      <button class="btn btn-undo" id="undoBtn"><i class="fas fa-undo"></i> Undo</button>
+      <button class="btn btn-undo" id="redoBtn"><i class="fas fa-redo"></i> Redo</button>
+      <button class="btn btn-fullscreen" id="fullscreenPreviewBtn"><i class="fas fa-expand"></i> Fullscreen</button>
       <button class="btn btn-primary" id="exportBtn"><i class="fas fa-download"></i> Export All</button>
     </div>
   </div>
@@ -641,13 +699,10 @@
   <div class="main-layout">
     <div class="preview-panel">
       <div class="video-container" id="videoContainer">
-        <!-- Video frame wrapper - this is the cadrage (frame) -->
         <div class="video-frame-wrapper" id="videoFrameWrapper">
           <video id="videoPlayer" controls crossorigin="anonymous"></video>
-          <!-- Image and text overlays will be appended here, inside the frame -->
         </div>
         
-        <!-- Audio background indicator -->
         <div class="audio-indicator hidden" id="audioIndicator">
           <i class="fas fa-music"></i>
           <span id="audioName">No music</span>
@@ -656,7 +711,6 @@
           </button>
         </div>
         
-        <!-- Video size controls -->
         <div class="video-size-controls">
           <button class="size-btn active" data-size="fit">Fit</button>
           <button class="size-btn" data-size="fill">Fill</button>
@@ -670,7 +724,6 @@
         </button>
       </div>
       
-      <!-- Video Clips Bar (Slides) -->
       <div class="clips-bar" id="clipsBar">
         <div class="add-clip-btn" id="addClipBtn" title="Add more videos">
           <i class="fas fa-plus"></i>
@@ -682,7 +735,6 @@
         Drag & Drop Video, Music, or Image Here<br>or <strong>Click to Browse</strong>
       </div>
       
-      <!-- Hidden file inputs -->
       <input type="file" id="fileInput" accept="video/*" multiple hidden>
       <input type="file" id="musicInput" accept="audio/*" hidden>
       <input type="file" id="imageInput" accept="image/*" hidden>
@@ -690,7 +742,6 @@
 
     <!-- Toolbox -->
     <div class="toolbox" id="toolbox">
-      <!-- Trim & Split -->
       <div class="card">
         <h4><i class="fas fa-cut"></i> Trim / Split</h4>
         <div style="display:flex; gap:6px;">
@@ -703,7 +754,6 @@
         </div>
       </div>
 
-      <!-- Crop & Rotate -->
       <div class="card">
         <h4><i class="fas fa-crop-alt"></i> Crop / Rotate</h4>
         <select id="cropSelect">
@@ -721,7 +771,6 @@
         </div>
       </div>
 
-      <!-- Adjustments -->
       <div class="card">
         <h4><i class="fas fa-sliders-h"></i> Adjust</h4>
         <label>Brightness <span id="brightVal">100</span>%</label>
@@ -734,7 +783,6 @@
         <input type="range" id="blur" min="0" max="10" value="0">
       </div>
 
-      <!-- Filters -->
       <div class="card">
         <h4><i class="fas fa-magic"></i> Filters</h4>
         <select id="filterSelect">
@@ -749,7 +797,6 @@
         </select>
       </div>
 
-      <!-- Text overlay -->
       <div class="card">
         <h4><i class="fas fa-font"></i> Text</h4>
         <input type="text" id="textOverlayInput" placeholder="Your text" class="small-input" value="Awesome">
@@ -774,7 +821,6 @@
         </button>
       </div>
 
-      <!-- Image Overlay Controls -->
       <div class="card">
         <h4><i class="fas fa-image"></i> Image Overlay</h4>
         <div style="display:flex; gap:6px; align-items:center;">
@@ -786,7 +832,6 @@
         </button>
       </div>
 
-      <!-- Speed & Volume -->
       <div class="card">
         <h4>Speed / Volume</h4>
         <div style="display:flex; gap:6px; align-items:center;">
@@ -809,7 +854,6 @@
     </div>
   </div>
 
-  <!-- Timeline -->
   <div class="timeline-section">
     <div class="timeline-controls">
       <button class="btn" id="playBtn"><i class="fas fa-play"></i> Play</button>
@@ -824,11 +868,10 @@
       <button class="btn" id="zoomInBtn"><i class="fas fa-search-plus"></i></button>
       <button class="btn" id="zoomOutBtn"><i class="fas fa-search-minus"></i></button>
     </div>
-    <div id="processingBar" style="height:4px; background:linear-gradient(90deg, #7c3aed, #a78bfa); width:0%; transition: width 0.3s; border-radius: 4px;"></div>
+    <div id="processingBar" style="height:4px; background:linear-gradient(90deg, #f5576c, #f093fb); width:0%; transition: width 0.3s; border-radius: 4px;"></div>
   </div>
 </div>
 
-<!-- FFmpeg.wasm CDN (UMD version) -->
 <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.6/dist/umd/ffmpeg.js"></script>
 
 <script>
@@ -1487,19 +1530,19 @@
   
   clipsBar.addEventListener('dragover', (e) => {
     e.preventDefault();
-    clipsBar.style.borderColor = '#10b981';
-    clipsBar.style.backgroundColor = 'rgba(16,185,129,0.1)';
+    clipsBar.style.borderColor = '#43e97b';
+    clipsBar.style.backgroundColor = 'rgba(67,233,123,0.1)';
   });
   
   clipsBar.addEventListener('dragleave', () => {
     clipsBar.style.borderColor = 'transparent';
-    clipsBar.style.backgroundColor = 'rgba(0,0,0,0.3)';
+    clipsBar.style.backgroundColor = 'rgba(0,0,0,0.35)';
   });
   
   clipsBar.addEventListener('drop', (e) => {
     e.preventDefault();
     clipsBar.style.borderColor = 'transparent';
-    clipsBar.style.backgroundColor = 'rgba(0,0,0,0.3)';
+    clipsBar.style.backgroundColor = 'rgba(0,0,0,0.35)';
     const files = Array.from(e.dataTransfer.files);
     files.forEach(file => {
       if (file.type.startsWith('video/')) {
